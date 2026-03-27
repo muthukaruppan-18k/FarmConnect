@@ -1,0 +1,128 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary-color: #4CAF50;
+    --background-color: #f4f4f4;
+    --white-color: #ffffff;
+    --black-color: #333;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --transition-3s: all 0.3s ease;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: var(--background-color);
+}
+
+/* Wrapper */
+.wrapper {
+    position: relative;
+    width: 400px;
+    padding: 120px 32px 64px;
+    background-color: var(--white-color);
+    border-radius: 15px;
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 8px 15px var(--shadow-color);
+    transition: var(--transition-3s);
+}
+
+/* Form Header */
+.form-header {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 70px;
+    background-color: var(--primary-color);
+    border-radius: 0 0 20px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-header h2 {
+    color: var(--white-color);
+    font-size: 18px;
+}
+
+/* Input Fields */
+.input-box {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--black-color);
+    border-radius: 5px;
+    outline: none;
+}
+
+.label {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    color: var(--black-color);
+    transition: var(--transition-3s);
+    pointer-events: none;
+}
+
+.input-field:focus + .label,
+.input-field:not(:placeholder-shown) + .label {
+    top: -10px;
+    left: 10px;
+    font-size: 10px;
+    color: var(--primary-color);
+}
+
+/* Icons */
+.icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-color);
+}
+
+/* Submit Button */
+.btn-submit {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: var(--transition-3s);
+}
+
+.btn-submit:hover {
+    background-color: #388E3C;
+}
+
+/* Switch Form */
+.switch-form {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.switch-form a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.switch-form a:hover {
+    text-decoration: underline;
+}

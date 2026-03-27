@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Product</title>
+    <link rel="stylesheet" href="{% static 'css/farmer_dashboard1.css' %}">
+    <style>
+        body {
+            /* Assuming farmer_dashboard1.css provides the background, we use that */
+            /* Additional padding inside the form to improve look */
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        form {
+            background-color: #fff; /* white form background for clarity */
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #333;
+        }
+        input[type="text"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 8px 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        select:focus {
+            border-color: #007BFF;
+            outline: none;
+        }
+        button {
+            background-color: #007BFF;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 0;
+            width: 100%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        h1 {
+            text-align: center;
+            color: #222;
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+<body>
+    <form method="post">
+        <h1>Edit Product {{ product.product_id }}</h1>
+        {% csrf_token %}
+        <label for="product_name">Name:</label>
+        <input id="product_name" type="text" name="product_name" value="{{ product.product_name }}">
+
+        <label for="category">Category:</label>
+        <input id="category" type="text" name="category" value="{{ product.category }}">
+
+        <label for="description">Description:</label>
+        <input id="description" type="text" name="description" value="{{ product.description }}">
+
+        <label for="price_per_kg">Price per kg:</label>
+        <input id="price_per_kg" type="text" name="price_per_kg" value="{{ product.price_per_kg }}">
+
+        <label for="quantity">Quantity:</label>
+        <input id="quantity" type="text" name="quantity" value="{{ product.quantity }}">
+
+        <label for="harvest_date">Harvest Date:</label>
+        <input id="harvest_date" type="date" name="harvest_date" value="{{ product.harvest_date }}">
+
+        <label for="expiry_date">Expiry Date:</label>
+        <input id="expiry_date" type="date" name="expiry_date" value="{{ product.expiry_date }}">
+
+        <label for="organic">Organic:</label>
+        <select id="organic" name="organic">
+            <option value="yes" {% if product.organic == "yes" %}selected{% endif %}>Yes</option>
+            <option value="no" {% if product.organic == "no" %}selected{% endif %}>No</option>
+        </select>
+
+        <button type="submit">Update</button>
+    </form>
+</body>
+</html>
+</content>
+</create_file>
